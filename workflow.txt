@@ -1,0 +1,32 @@
+=> start
+=> visit url
+=> register ==> [
+	//
+	{
+    "username":"tom",
+    "password":"asdf",
+    "phone":"1234567890",
+    "name":"Tom cruze",
+    "email":"tom.cruze@gmail.com"
+	}
+	//
+]
+=> redirect to login page
+=> fill username and password
+=> hit login button
+=> redirect to dashboard
+
+==> in dashboard page =>>
+
+==>> options : [
+	
+	# home (may be not  available)
+	# create
+	# chat
+	# members
+	# previous task
+	# Onging task
+	# notifications
+	# view task (common thing)
+
+]
