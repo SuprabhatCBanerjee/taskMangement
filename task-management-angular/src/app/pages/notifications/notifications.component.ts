@@ -1,0 +1,8 @@
+import { Component, OnInit, inject } from '@angular/core';
+import { DatePipe, NgFor, NgIf } from '@angular/common';
+import { ApiService } from '../../core/api.service';
+import { Notification } from '../../core/models';
+@Component({selector:'app-notifications',standalone:true,imports:[NgFor,NgIf,DatePipe],template:`
+<div class="page-head"><div><span class="eyebrow">INBOX</span><h1>Notifications</h1><p class="muted">TaskFlow keeps the notification model already present in your Spring Boot app.</p></div><button class="btn" (click)="markAll()">Mark all read</button></div>
+<section class="card"><div class="notification" *ngFor="let n of notes" [class.unread]="n.readStatus==='UNREAD'"><span class="avatar">{{(n.sender?.name||'T').charAt(0).toUpperCase()}}</span><div class="grow"><b>{{n.message}}</b><small>{{n.notificationType || 'Notification'}} · {{n.createdAt | date:'MMM d, y, h:mm a'}}</small></div><div class="notif-actions"><button *ngIf="n.readStatus==='UNREAD'" class="text-btn" (click)="read(n)">Read</button><button class="text-btn danger" (click)="remove(n)">Delete</button></div></div><div *ngIf="!notes.length" class="empty">No notifications.</div></section>`})
+export class NotificationsComponent implements OnInit {api=inject(ApiService);notes:Notification[]=[];ngOnInit(){this.load()}load(){this.api.notifications().subscribe(x=>this.notes=x||[])}read(n:Notification){this.api.markNotification(n.id).subscribe(()=>this.load())}markAll(){this.api.markAllNotifications().subscribe(()=>this.load())}remove(n:Notification){this.api.deleteNotification(n.id).subscribe(()=>this.load())}}

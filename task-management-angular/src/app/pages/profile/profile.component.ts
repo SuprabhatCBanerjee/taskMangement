@@ -1,0 +1,9 @@
+import { Component, OnInit, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { NgIf } from '@angular/common';
+import { ApiService } from '../../core/api.service';
+import { User } from '../../core/models';
+@Component({selector:'app-profile',standalone:true,imports:[FormsModule,NgIf],template:`
+<div class="page-head"><div><span class="eyebrow">ACCOUNT</span><h1>Profile</h1><p class="muted">Update the profile fields supported by your existing backend.</p></div></div>
+<section class="card profile-card" *ngIf="user"><div class="profile-banner"><span class="avatar xl">{{(user.name||user.username).charAt(0).toUpperCase()}}</span><div><h2>{{user.name || user.username}}</h2><p>@{{user.username}}</p><span class="badge">{{user.designation || 'Member'}}</span></div></div><form (ngSubmit)="save()"><div class="two"><label>Name<input [(ngModel)]="user.name" name="name"></label><label>Username<input [(ngModel)]="user.username" name="username"></label></div><div class="two"><label>Email<input [(ngModel)]="user.email" name="email" type="email"></label><label>Phone<input [(ngModel)]="user.phone" name="phone"></label></div><div class="two"><label>Designation<input [(ngModel)]="user.designation" name="designation"></label><label>Profile picture<input [(ngModel)]="user.profilePic" name="profilePic"></label></div><label>Address<textarea [(ngModel)]="user.address" name="address" rows="3"></textarea></label><div *ngIf="message" class="alert">{{message}}</div><button class="btn primary">Save profile</button></form></section>`})
+export class ProfileComponent implements OnInit {api=inject(ApiService);user:User|null=null;message='';ngOnInit(){this.api.profile().subscribe(x=>this.user=x)}save(){if(!this.user?.id)return;this.api.updateProfile(this.user.id,this.user).subscribe({next:()=>this.message='Profile updated.',error:()=>this.message='Could not update profile.'})}}
